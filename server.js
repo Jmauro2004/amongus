@@ -62,7 +62,7 @@ const DEFAULT_CONFIG = {
   sabotageCooldown: 180,  // espera entre sabotajes
   fixSec: 10,             // segundos que hay que mantener
   fixPlayers: 2,          // jugadores necesarios
-  revealRoleOnEject: true,
+  revealRoleOnEject: false,
   ghostsDoTasks: true,    // los muertos (ya descubiertos) siguen haciendo tareas
   emergencyPerPlayer: 1,
   sabotagePlaces: ['Quincho', 'Altillo', 'Cocina'],
@@ -283,7 +283,7 @@ function startMeeting(type, by, body) {
   r.meetings += 1;
   r.meeting = {
     id: uid(6), type, by, body: body || null,
-    phase: 'discussion', startedAt: t, endsAt: t + S.config.discussionSec * 1000,
+    phase: 'gathering', startedAt: t, endsAt: null,
     votes: {}, result: null,
   };
   const who = nameOf(by);
@@ -648,6 +648,11 @@ function act(me, a) {
       r.meeting.votes[me.id] = a.target;
       const aliveIds = r.ids.filter((id) => r.alive[id]);
       if (aliveIds.every((id) => r.meeting.votes[id])) tallyVotes();
+      break;
+    }
+    case 'startDiscussion': {
+      needHost();
+      if (r && r.meeting && r.meeting.phase === 'gathering') { r.meeting.phase = 'discussion'; r.meeting.endsAt = now() + S.config.discussionSec * 1000; }
       break;
     }
     case 'skipDiscussion': {
