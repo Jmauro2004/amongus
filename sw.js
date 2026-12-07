@@ -5,11 +5,11 @@ self.addEventListener('fetch', () => {}); // todo va a la red (el juego necesita
 
 self.addEventListener('push', (e) => {
   let d = {};
-  try { d = e.data.json(); } catch (err) { d = { title: 'Impostor en la casa', body: e.data && e.data.text() }; }
+  try { d = e.data.json(); } catch (err) { d = { title: 'Among Costitas', body: e.data && e.data.text() }; }
   e.waitUntil((async () => {
     const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     if (list.some((c) => c.visibilityState === 'visible')) return; // la app ya está en pantalla y muestra su alerta
-    await self.registration.showNotification(d.title || 'Impostor en la casa', {
+    await self.registration.showNotification(d.title || 'Among Costitas', {
       body: d.body || '', tag: d.tag || 'juego', renotify: true,
       requireInteraction: !!d.urgent, vibrate: [600, 200, 600, 200, 1000],
       icon: '/icon-192.png', badge: '/icon-192.png',
