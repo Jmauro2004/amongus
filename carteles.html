@@ -32,7 +32,6 @@
 <body>
 <div class="bar"><b>Carteles del juego</b><span style="opacity:.8">Imprimilos (2 por hoja), recortalos y pegalos en cada lugar.</span><button onclick="window.print()">Imprimir</button></div>
 <div class="sheet" id="s"><p style="padding:20px">Cargando…</p></div>
-<script src="/qrcode.js"></script>
 <script>
 {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -41,8 +40,6 @@
     let url = location.origin;
     if (/localhost|127\.0\.0\.1/.test(location.hostname) && info.lan.length) url = info.lan[0];
     const cards = [];
-    cards.push(`<div class="c"><small>Para jugar</small><h1>Among Costitas</h1>
-      <div class="qr"><div id="q"></div><div><p>Escaneá con la cámara del celu (conectado al WiFi de la casa) o entrá a:</p><p class="url">${esc(url)}</p><p>Entrá con tu nombre. Dejá la app abierta y con volumen.</p></div></div></div>`);
     for (const p of info.places) {
       const sab = info.sabotagePlaces.includes(p);
       const kitchen = /cocina/i.test(p);
@@ -52,10 +49,6 @@
       cards.push(`<div class="c ${sab ? 'sab' : ''}">${mark}<small>Lugar</small><h1>${esc(p)}</h1>${extra || '<p>Algunas tareas se hacen acá. Mirá tu lista en la app.</p>'}</div>`);
     }
     document.getElementById('s').innerHTML = cards.join('');
-    try {
-      const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
-      document.getElementById('q').innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
-    } catch (e) { document.getElementById('q').style.display = 'none'; }
   }).catch(() => { document.getElementById('s').innerHTML = '<p style="padding:20px">No se pudo leer la configuración del servidor.</p>'; });
 }
 </script>
