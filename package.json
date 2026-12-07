@@ -1,0 +1,16 @@
+{
+  "name": "impostor-en-la-casa",
+  "version": "1.0.0",
+  "description": "Among Us en la vida real para jugar en una casa: roles secretos, tareas, reuniones, votación y sabotajes en tiempo real.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "web-push": "^3.6.7"
+  },
+  "license": "MIT"
+}

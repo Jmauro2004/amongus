@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: impostor-en-la-casa
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
