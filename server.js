@@ -20,7 +20,7 @@ const ANY_PLACE = 'Cualquier lugar';
 
 const DEFAULT_PLACES = [
   'Cuarto Jota/Stefa', 'Cuarto Ducu/Titi/Bicho', 'Cuarto Mate/Juani', 'Cuarto Vito/Tute',
-  'Cocina', 'Living', 'Cochera', 'Quincho', 'Pileta', 'Altillo', 'Jardín', 'Ping Pong',
+  'Cocina', 'Living', 'Cochera', 'Quincho', 'Pileta', 'Altillo', 'Jardín', 'Ping Pong', 'Entrada',
 ];
 
 const DEFAULT_BANK = {
@@ -29,6 +29,7 @@ const DEFAULT_BANK = {
     { text: 'Ordená el {lugar}', place: ANY_ROOM },
     { text: 'Llevá un vaso a la cocina', place: 'Cocina' },
     { text: 'Doblá una prenda tuya', place: 'Tu cuarto' },
+    { text: 'Tocá el cartel de Costita', place: 'Entrada' },
   ],
   specific: [
     { text: 'Lavá los platos', place: 'Cocina' },
@@ -45,6 +46,7 @@ const DEFAULT_BANK = {
     { text: 'Meté tres bochas de pool', place: 'Altillo' },
     { text: 'Hacé la cama de un cuarto vacío', place: ANY_ROOM },
     { text: 'Embocá 3 en el beer pong', place: 'Ping Pong' },
+    { text: 'Ordená 7 cartas de un mismo palo y dejalas arriba de la mesa de truco', place: 'Altillo' },
   ],
 };
 
