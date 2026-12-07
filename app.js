@@ -178,7 +178,7 @@ function onState() {
 function renderTop() {
   const t = $('#top');
   const round = st && st.round ? `<span class="pill">Ronda ${st.round.n}</span>` : '';
-  const html = `<div class="in"><span class="brand"><img src="/escudo.webp" alt="">Impostor</span><span class="grow"></span>${round}
+  const html = `<div class="in"><span class="brand"><img src="/escudo.webp" alt="">Among Costitas</span><span class="grow"></span>${round}
     ${st ? `<span class="dot ${connected ? '' : 'off'}" title="${connected ? 'Conectado' : 'Reconectando…'}"></span><b>${esc(st.me.name)}</b>` : ''}</div>`;
   if (html !== ui.lastTop) { t.innerHTML = html; ui.lastTop = html; }
 }
@@ -227,7 +227,7 @@ function historyBlock() {
 // ---------- entrar
 function viewJoin() {
   return `<section><div class="hero">${HERO}</div>
-    <h1 class="center club">Impostor en la casa</h1>
+    <h1 class="center club">Among Costitas</h1>
     <p class="center" style="color:var(--gold);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:-6px">La Banda del Pelú</p>
     <p class="center muted">Escribí tu nombre para entrar. Si se te cerró la app, entrá con el mismo nombre y recuperás tu rol.</p>
     <form id="joinForm" class="stack card"><input id="nameIn" maxlength="20" autocomplete="nickname" placeholder="Tu nombre" required>
