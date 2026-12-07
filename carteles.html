@@ -25,7 +25,7 @@
   .qr #q{width:70mm;height:70mm;flex:none}
   .qr #q svg{width:100%;height:100%}
   .url{font:700 20px ui-monospace,monospace;word-break:break-all}
-  .corner{position:absolute;right:10mm;top:8mm;width:22mm;height:22mm}
+  .corner{position:absolute;right:10mm;top:8mm;width:24mm;height:auto}
   @media print{body{background:#fff}.bar{display:none}.sheet{margin:0;width:auto}}
 </style>
 </head>
@@ -36,7 +36,7 @@
 <script>
 {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const mark = '<svg class="corner" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l7 14-4-1-3 6-3-6-4 1z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  const mark = '<img class="corner" src="/escudo.webp" alt="">';
   fetch('/api/info').then((r) => r.json()).then((info) => {
     let url = location.origin;
     if (/localhost|127\.0\.0\.1/.test(location.hostname) && info.lan.length) url = info.lan[0];

@@ -20,14 +20,7 @@ const ICON = {
   gear: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-2.7-1.1l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 003 15.6H3a2 2 0 110-4h.1a1.6 1.6 0 001.1-2.7l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 009.6 3H9.7a2 2 0 114 0v.1a1.6 1.6 0 002.7 1.1l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 001.1 2.7h.1a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg>',
   dice: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
 };
-const SHIP = `<svg viewBox="0 0 260 200" aria-hidden="true">
-  <defs><radialGradient id="pl" cx="35%" cy="30%"><stop offset="0" stop-color="#6b4bd6"/><stop offset="1" stop-color="#1d1446"/></radialGradient>
-  <linearGradient id="hl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3fe0c5"/><stop offset="1" stop-color="#127a6c"/></linearGradient></defs>
-  <circle cx="70" cy="70" r="48" fill="url(#pl)"/><ellipse cx="70" cy="70" rx="78" ry="14" fill="none" stroke="#a48cff66" stroke-width="3" transform="rotate(-18 70 70)"/>
-  <g transform="translate(150 60)"><path d="M0 70 L40 0 L80 70 L60 64 L40 92 L20 64 Z" fill="#232a52" stroke="#3b4580" stroke-width="2"/>
-  <circle cx="40" cy="42" r="13" fill="url(#hl)"/><circle cx="36" cy="38" r="4" fill="#ffffffaa"/>
-  <path d="M28 92 L40 128 L52 92" fill="#ffb020"/><path d="M33 92 L40 112 L47 92" fill="#ff4757"/></g>
-  <circle cx="30" cy="170" r="2" fill="#fff8"/><circle cx="230" cy="20" r="2" fill="#fff8"/><circle cx="120" cy="160" r="1.5" fill="#fff6"/></svg>`;
+const HERO = '<img class="esc" src="/escudo.webp" alt="Escudo"><img class="pel" src="/peluche.webp" alt="Peluche con cuchillo">';
 
 // ============================================================ estado
 let token = ls.get('token');
@@ -185,7 +178,7 @@ function onState() {
 function renderTop() {
   const t = $('#top');
   const round = st && st.round ? `<span class="pill">Ronda ${st.round.n}</span>` : '';
-  const html = `<div class="in"><span class="brand">${ICON.bolt}Impostor en la casa</span><span class="grow"></span>${round}
+  const html = `<div class="in"><span class="brand"><img src="/escudo.webp" alt="">Impostor</span><span class="grow"></span>${round}
     ${st ? `<span class="dot ${connected ? '' : 'off'}" title="${connected ? 'Conectado' : 'Reconectando…'}"></span><b>${esc(st.me.name)}</b>` : ''}</div>`;
   if (html !== ui.lastTop) { t.innerHTML = html; ui.lastTop = html; }
 }
@@ -233,8 +226,9 @@ function historyBlock() {
 
 // ---------- entrar
 function viewJoin() {
-  return `<section><div class="hero">${SHIP}</div>
-    <h1 class="center">Impostor en la casa</h1>
+  return `<section><div class="hero">${HERO}</div>
+    <h1 class="center club">Impostor en la casa</h1>
+    <p class="center" style="color:var(--gold);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:-6px">La Banda del Pelú</p>
     <p class="center muted">Escribí tu nombre para entrar. Si se te cerró la app, entrá con el mismo nombre y recuperás tu rol.</p>
     <form id="joinForm" class="stack card"><input id="nameIn" maxlength="20" autocomplete="nickname" placeholder="Tu nombre" required>
     <button class="big primary">Entrar</button></form></section>`;
@@ -287,9 +281,9 @@ function viewSpectator() {
 function roleSecret(r, big = true) {
   if (r.role === 'impostor') {
     const p = r.partners && r.partners.length ? `Tu compañero${r.partners.length > 1 ? 's' : ''}: <b>${r.partners.map(esc).join(', ')}</b>` : 'Estás solo en esto';
-    return `<div class="role-name">IMPOSTOR</div>${big ? `<p>${p}</p><p class="muted">Matá sin que te vean, sabotea y hacé como que hacés tareas.</p>` : `<span>${p}</span>`}`;
+    return `${big ? '<img class="art" src="/peluche.webp" alt="">' : ''}<div class="role-name">IMPOSTOR</div>${big ? `<p>${p}</p><p class="muted">Matá sin que te vean, sabotea y hacé como que hacés tareas.</p>` : `<span>${p}</span>`}`;
   }
-  return `<div class="role-name">TRIPULANTE</div>${big ? '<p>Hacé tus tareas y descubrí a los impostores.</p>' : ''}`;
+  return `${big ? '<img class="art" src="/escudo.webp" alt="">' : ''}<div class="role-name">TRIPULANTE</div>${big ? '<p>Hacé tus tareas y descubrí a los impostores.</p>' : ''}`;
 }
 function viewReveal() {
   const r = st.round;
@@ -384,7 +378,7 @@ function viewOver() {
   const roles = (r.roles || []).sort((a, b) => (a.role === 'impostor' ? -1 : 1) - (b.role === 'impostor' ? -1 : 1)).map((x) => `<li class="${x.alive ? '' : 'dead'}">
       <span class="nm">${esc(x.name)}</span>${x.role === 'impostor' ? '<span class="pill imp">Impostor</span>' : `<span class="pill crew">Tripulante · ${x.done}/${x.total}</span>`}
       ${x.ejected ? '<span class="pill">Expulsado</span>' : !x.alive ? '<span class="pill">Muerto</span>' : ''}</li>`).join('');
-  return `<section><div class="win ${w.team}"><p class="pill">Ronda ${r.n}</p><h1 style="margin-top:12px">${title}</h1><p>${esc(w.reason)}</p>${mine}</div>
+  return `<section><div class="win ${w.team}">${w.team === 'impostor' ? '<img src="/peluche.webp" alt="">' : w.team === 'crew' ? '<img src="/escudo.webp" alt="">' : ''}<p class="pill">Ronda ${r.n}</p><h1 style="margin-top:12px">${title}</h1><p>${esc(w.reason)}</p>${mine}</div>
     ${progressBar(r.progress)}
     <div class="card"><h3>Roles</h3><ul class="plist">${roles}</ul></div>
     ${st.me.host ? `<button class="big primary" data-act="start">${ICON.dice}Sortear otra ronda</button>
