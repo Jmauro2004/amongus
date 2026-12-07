@@ -59,7 +59,7 @@ const DEFAULT_CONFIG = {
   votingSec: 60,          // votación
   resultSec: 10,          // cuánto se muestra el resultado
   sabotageSec: 60,        // tiempo para desactivar
-  sabotageCooldown: 180,  // espera entre sabotajes
+  sabotageCooldown: 75,   // espera entre sabotajes
   fixSec: 10,             // segundos que hay que mantener
   fixPlayers: 2,          // jugadores necesarios
   revealRoleOnEject: false,
