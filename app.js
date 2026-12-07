@@ -339,7 +339,11 @@ function viewMeeting() {
   const why = m.type === 'report' ? `${esc(m.by)} encontró el cuerpo de <b>${esc(m.body)}</b>` : `${esc(m.by)} tocó el botón de emergencia`;
   const alivePlayers = st.players.filter((p) => p.status === 'alive');
   let body = '';
-  if (m.phase === 'discussion') {
+  if (m.phase === 'gathering') {
+    body = `<div class="card center"><h2 style="margin:0">Todos a la cocina</h2><p class="muted">La discusión arranca cuando ${st.me.host ? 'toques el botón' : 'el host avise que están todos'}.</p></div>
+      ${st.me.host ? '<button class="big primary" data-act="startDisc">Ya estamos todos: arrancar discusión</button>' : '<p class="center muted">Esperando que lleguen todos…</p>'}
+      <div class="card">${playerList()}</div>`;
+  } else if (m.phase === 'discussion') {
     body = `<p class="center muted">Discusión</p><div class="timer" data-ends="${m.endsAt}">${fmt(m.endsAt - sNow())}</div>
       <p class="center">Todos a la cocina. Hablen, acusen, defiéndanse.</p>
       ${st.me.host ? '<button data-act="skipDisc">Pasar a votación ya</button>' : ''}
@@ -561,6 +565,7 @@ document.addEventListener('click', async (e) => {
     case 'sabotage':
       modal(`<h3>Sabotear</h3><div class="stack">${st.config.sabotagePlaces.map((p) => `<button class="warnb" data-act="sabOk" data-id="${esc(p)}">${ICON.bolt}${esc(p)}</button>`).join('')}<button class="ghost" data-act="x">Cancelar</button></div>`); break;
     case 'sabOk': closeModal(); api('sabotage', { place: id }); break;
+    case 'startDisc': api('startDiscussion'); break;
     case 'skipDisc': api('skipDiscussion'); break;
     case 'sel': ui.voteSel = id; ui.lastHtml = ''; render(); break;
     case 'vote': if (ui.voteSel && await api('vote', { target: ui.voteSel })) ui.voteSel = null; break;
