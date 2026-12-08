@@ -28,7 +28,8 @@ const DEFAULT_BANK = {
     { text: 'Ordená el {lugar}', place: ANY_ROOM },
     { text: 'Llevá un vaso a la cocina', place: 'Cocina' },
     { text: 'Doblá una prenda tuya', place: 'Tu cuarto' },
-    { text: 'Tocá el cartel de Costita', place: 'Entrada' },
+    { text: 'Ordená los juegos de mesa', place: 'Altillo' },
+    { text: 'Acomodá las sillas', place: 'Living' },
   ],
   specific: [
     { text: 'Lavá 5 platos', place: 'Cocina' },
@@ -49,6 +50,7 @@ const DEFAULT_BANK = {
     { text: 'Embocá 3 en el beer pong', place: 'Ping Pong' },
     { text: 'Ordená 7 cartas de un mismo palo y dejalas arriba de la mesa de truco', place: 'Altillo' },
     { text: 'Tirá un dardo', place: 'Altillo' },
+    { text: 'Tocá el cartel de Costita', place: 'Entrada' },
   ],
 };
 
