@@ -199,6 +199,7 @@ function render() {
   else if (!seen.has('r' + r.id)) html = viewReveal();
   else html = viewGame();
   patch(html);
+  renderSong();
   renderSab();
 }
 function patch(html) {
@@ -435,6 +436,17 @@ function readConfig() {
 }
 
 // ---------- barra de sabotaje
+function renderSong() {
+  const el = $('#song');
+  const r = st && st.round;
+  const want = r && r.phase === 'over' && r.winner && r.winner.team !== 'none' && ui.songClosed !== r.id;
+  if (!want) { if (el.dataset.id) { el.innerHTML = ''; el.dataset.id = ''; } el.hidden = true; document.body.classList.remove('has-song'); return; }
+  if (el.dataset.id === r.id) return;
+  el.dataset.id = r.id; el.hidden = false; document.body.classList.add('has-song');
+  el.innerHTML = `<div class="in"><div class="row"><b class="grow">Dame hombro</b><button class="small ghost" data-act="songClose">Cerrar</button></div>
+    <div class="yt"><iframe src="https://www.youtube.com/embed/JMK5WqkDXVg?autoplay=1&playsinline=1&rel=0" title="Dame hombro" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">Si no arranca solo, tocá play.</p></div>`;
+}
 function renderSab() {
   const bar = $('#sabbar');
   const r = st && st.round;
@@ -569,6 +581,7 @@ document.addEventListener('click', async (e) => {
     case 'skipDisc': api('skipDiscussion'); break;
     case 'sel': ui.voteSel = id; ui.lastHtml = ''; render(); break;
     case 'vote': if (ui.voteSel && await api('vote', { target: ui.voteSel })) ui.voteSel = null; break;
+    case 'songClose': ui.songClosed = r && r.id; renderSong(); break;
     case 'push': enablePush(); break;
     case 'fs': try { await document.documentElement.requestFullscreen(); } catch (err) { toast('Tu navegador no deja pantalla completa'); } break;
     case 'leave': modal(`<h3>¿Salir del juego?</h3><p class="muted">Vas a desaparecer de la lista.</p><div class="grid2"><button data-act="x">Cancelar</button><button class="danger" data-act="leaveOk">Salir</button></div>`); break;
