@@ -310,24 +310,14 @@ function viewGame() {
   const tasks = r.tasks.map((t) => `<li class="task ${t.done ? 'done' : ''}"><div class="tx"><b>${esc(t.text)}</b><span>${esc(t.place)}</span></div>
       <button data-act="task" data-id="${esc(t.id)}" data-done="${t.done ? 0 : 1}" ${!r.alive && !(ghost && c.ghostsDoTasks) ? 'disabled' : ''}>${t.done ? ICON.check + 'Hecha' : 'Hecho'}</button></li>`).join('');
   const done = r.tasks.filter((t) => t.done).length;
-  let impPanel = '';
-  if (imp && r.alive) {
-    impPanel = `<div class="banner imp"><div class="row"><span class="grow">${r.partners && r.partners.length ? 'Compañero: <b>' + r.partners.map(esc).join(', ') + '</b>' : 'Sos el único impostor'}</span><span class="pill imp">Impostor</span></div>
-      <div class="grid2" style="margin-top:12px">
-        <button class="danger" data-act="kill" data-ready="${r.killReadyAt}"><span>${ICON.knife}Maté</span><span class="cd"></span></button>
-        <button class="warnb" data-act="sabotage" data-ready="${r.sabotageReadyAt}" ${r.sabotage ? 'disabled' : ''}><span>${ICON.bolt}Sabotear</span><span class="cd"></span></button>
-      </div><p class="muted" style="font-size:13px;margin:8px 0 0">Tus tareas son falsas: marcarlas no suma a la barra.</p></div>`;
-  }
   const actions = r.alive ? `<div class="grid2">
       <button class="big danger" data-act="report">${ICON.body}Reportar cuerpo</button>
       <button class="big" data-act="emergency" ${r.emergencyLeft <= 0 || r.sabotage ? 'disabled' : ''}>${ICON.siren}${r.emergencyLeft <= 0 ? 'Emergencia usada' : 'Emergencia'}</button></div>
       <p class="muted center" style="font-size:13px;margin-top:6px">El botón de emergencia se usa solo estando en la Cocina.</p>
-      ${!imp ? `<button class="ghost" data-act="died" style="margin-top:8px">${ICON.down}Me mataron</button>` : ''}` : '';
+      <div class="grid2" style="margin-top:8px"><button class="ghost" data-act="secret">Mi rol</button><button class="ghost" data-act="died">${ICON.down}Me mataron</button></div>` : '<button class="ghost" data-act="secret">Mi rol</button>';
   return `<section>
     ${progressBar(r.progress)}
-    ${ghost ? `<div class="banner ghost">${r.ejected ? 'Te expulsaron.' : 'Estás muerto.'} ${imp ? 'Mirá en silencio.' : (c.ghostsDoTasks ? 'Sos un fantasma: seguí haciendo tus tareas sin hablar.' : 'Mirá en silencio.')}</div>` : ''}
-    ${impPanel}
-    <div class="holdcard peek ${imp ? 'r-imp' : 'r-crew'}" data-hold="peek"><div class="cover muted">Mantené apretado para ver tu rol</div><div class="secret">${roleSecret(r, false)}</div></div>
+    ${ghost ? `<div class="banner ghost">${r.ejected ? 'Te expulsaron.' : 'Estás muerto.'} Seguí en silencio${c.ghostsDoTasks ? ' y podés seguir haciendo tus tareas' : ''}.</div>` : ''}
     ${actions}
     <div class="row" style="margin-top:18px"><h3 class="grow" style="margin:0">Tus tareas</h3><span class="pill">${done}/${r.tasks.length}</span></div>
     <ul class="tasks">${tasks}</ul>
@@ -560,7 +550,7 @@ document.addEventListener('click', async (e) => {
     case 'task': api('task', { id, done: b.dataset.done === '1' }); vibrate(25); break;
     case 'died':
       modal(`<h3>¿Te mataron?</h3><p class="muted">Vas a quedar muerto. Tirate al piso y esperá a que te encuentren.</p><div class="grid2"><button data-act="x">No</button><button class="danger" data-act="diedOk">Sí, me mataron</button></div>`); break;
-    case 'diedOk': closeModal(); api('iDied'); break;
+    case 'diedOk': closeModal(); if (r.role !== 'impostor') api('iDied'); break;
     case 'report': {
       const others = st.players.filter((p) => p.id !== st.me.id && p.status !== 'spectator' && p.status !== 'ejected');
       modal(`<h3>¿A quién encontraste?</h3><div class="stack">${others.map((p) => `<button data-act="reportOk" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('')}<button class="ghost" data-act="x">Cancelar</button></div>`);
@@ -582,6 +572,13 @@ document.addEventListener('click', async (e) => {
     case 'sel': ui.voteSel = id; ui.lastHtml = ''; render(); break;
     case 'vote': if (ui.voteSel && await api('vote', { target: ui.voteSel })) ui.voteSel = null; break;
     case 'songClose': ui.songClosed = r && r.id; renderSong(); break;
+    case 'secret': {
+      const isImp = r.role === 'impostor';
+      let h = `<div class="center ${isImp ? 'r-imp' : 'r-crew'}">${roleSecret(r, false)}</div>`;
+      if (isImp && r.alive) h += `<div class="grid2" style="margin-top:14px"><button class="danger" data-act="kill" data-ready="${r.killReadyAt}"><span>${ICON.knife}Maté</span><span class="cd"></span></button><button class="warnb" data-act="sabotage" data-ready="${r.sabotageReadyAt}"><span>${ICON.bolt}Sabotear</span><span class="cd"></span></button></div><p class="muted" style="font-size:13px">Tus tareas son falsas: marcarlas no suma a la barra.</p>`;
+      else if (!isImp) h += '<p class="muted center">Hacé tus tareas y descubrí a los impostores.</p>';
+      modal(h + '<button class="ghost" data-act="x" style="margin-top:10px">Cerrar</button>'); timers(); break;
+    }
     case 'push': enablePush(); break;
     case 'fs': try { await document.documentElement.requestFullscreen(); } catch (err) { toast('Tu navegador no deja pantalla completa'); } break;
     case 'leave': modal(`<h3>¿Salir del juego?</h3><p class="muted">Vas a desaparecer de la lista.</p><div class="grid2"><button data-act="x">Cancelar</button><button class="danger" data-act="leaveOk">Salir</button></div>`); break;
