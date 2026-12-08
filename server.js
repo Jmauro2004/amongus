@@ -25,14 +25,15 @@ const DEFAULT_PLACES = [
 
 const DEFAULT_BANK = {
   common: [
-    { text: 'Tendé la cama del {lugar}', place: ANY_ROOM },
     { text: 'Ordená el {lugar}', place: ANY_ROOM },
     { text: 'Llevá un vaso a la cocina', place: 'Cocina' },
     { text: 'Doblá una prenda tuya', place: 'Tu cuarto' },
     { text: 'Tocá el cartel de Costita', place: 'Entrada' },
   ],
   specific: [
-    { text: 'Lavá los platos', place: 'Cocina' },
+    { text: 'Lavá 5 platos', place: 'Cocina' },
+    { text: 'Lavá los vasos', place: 'Cocina' },
+    { text: 'Lavá las ollas y sartenes', place: 'Cocina' },
     { text: 'Pasá un trapo a la mesada', place: 'Cocina' },
     { text: 'Barré la cocina', place: 'Cocina' },
     { text: 'Sacá la basura (una sola vez)', place: 'Cocina' },
