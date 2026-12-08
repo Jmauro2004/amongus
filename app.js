@@ -214,7 +214,7 @@ function onState() {
 function renderTop() {
   const t = $('#top');
   const round = st && st.round ? `<span class="pill">Ronda ${st.round.n}</span>` : '';
-  const html = `<div class="in"><span class="brand"><img src="/escudo.webp" alt="">Among Costitas</span><span class="grow"></span>${round}
+  const html = `<div class="in"><span class="brand"><img src="/escudo.webp" alt="">Among Costitas</span><span class="grow"></span>${st && st.me.host && st.round ? '<button class="small ghost" data-act="restart" style="min-height:34px;padding:4px 10px;font-size:13px">Reiniciar</button>' : ''}${round}
     ${st ? `<span class="dot ${connected ? '' : 'off'}" title="${connected ? 'Conectado' : 'Reconectando…'}"></span><b>${esc(st.me.name)}</b>` : ''}</div>`;
   if (html !== ui.lastTop) { t.innerHTML = html; ui.lastTop = html; }
 }
@@ -616,6 +616,8 @@ document.addEventListener('click', async (e) => {
       else if (!isImp) h += '<p class="muted center">Hacé tus tareas y descubrí a los impostores.</p>';
       modal(h + '<button class="ghost" data-act="x" style="margin-top:10px">Cerrar</button>'); timers(); break;
     }
+    case 'restart': modal(`<h3>¿Reiniciar la ronda?</h3><p class="muted">Se sortean de nuevo roles y tareas. Esta ronda no cuenta en el historial.</p><div class="grid2"><button data-act="x">Cancelar</button><button class="danger" data-act="restartOk">Reiniciar</button></div>`); break;
+    case 'restartOk': closeModal(); ui.voteSel = null; api('startRound', { force: true }); break;
     case 'testSound': { const s = siren(2, 'meet'); vibrate(300); setTimeout(s, 2000); break; }
     case 'push': enablePush(); break;
     case 'fs': try { await document.documentElement.requestFullscreen(); } catch (err) { toast('Tu navegador no deja pantalla completa'); } break;
