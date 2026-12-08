@@ -80,7 +80,43 @@ function audio() {
   if (actx && actx.state === 'suspended') actx.resume();
   return actx;
 }
+const SND = {};
+function makeWav(kind) {
+  const sr = 22050, n = Math.floor(sr * (kind === 'meet' ? 2.4 : 1.4));
+  const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  let ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr; let s;
+    if (kind === 'meet') { ph += (520 + 730 * ((t % 0.6) / 0.6)) / sr; s = 2 * (ph % 1) - 1; }
+    else { ph += (Math.floor(t / 0.35) % 2 ? 660 : 880) / sr; s = (ph % 1) < 0.5 ? 1 : -1; }
+    v.setInt16(44 + i * 2, s * 0.6 * 32767, true);
+  }
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+function sndEl(kind) { if (!SND[kind]) { const a = new Audio(makeWav(kind)); a.loop = true; a.preload = 'auto'; SND[kind] = a; } return SND[kind]; }
+let unlocked = false; let sounding = false;
+function unlockAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  audio();
+  if (unlocked || sounding) return;
+  for (const k of ['meet', 'sab']) {
+    const a = sndEl(k); a.muted = true;
+    a.play().then(() => { if (!sounding) { a.pause(); a.currentTime = 0; } a.muted = false; unlocked = true; }).catch(() => { a.muted = false; });
+  }
+}
 function siren(sec = 6, kind = 'meet') {
+  const a = sndEl(kind === 'meet' ? 'meet' : 'sab');
+  let stopped = false; let fallback = null;
+  sounding = true; a.muted = false; try { a.currentTime = 0; } catch (e) {}
+  a.play().catch(() => { if (!stopped) fallback = webSiren(sec, kind); });
+  const tm = setTimeout(stop, sec * 1000);
+  function stop() { stopped = true; sounding = false; clearTimeout(tm); try { a.pause(); a.currentTime = 0; } catch (e) {} if (fallback) fallback(); }
+  return stop;
+}
+function webSiren(sec = 6, kind = 'meet') {
   const a = audio(); if (!a) return () => {};
   const g = a.createGain(); g.gain.value = 0.0001; g.connect(a.destination);
   const o = a.createOscillator(); o.type = kind === 'meet' ? 'sawtooth' : 'square'; o.connect(g);
@@ -114,7 +150,7 @@ async function keepAwake() {
   // Plan B (sin HTTPS): un video mudo en loop evita que se apague la pantalla
   const v = $('#nosleep'); if (v && v.paused) v.play().catch(() => {});
 }
-document.addEventListener('pointerdown', () => { audio(); keepAwake(); }, { capture: true });
+for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) document.addEventListener(ev, () => { unlockAudio(); keepAwake(); }, { capture: true });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { keepAwake(); if (!connected && token) connect(); } });
 
 // ============================================================ toast, modal
@@ -266,6 +302,7 @@ function extrasBlock() {
   const canPush = st.pushKey && window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window;
   return `<div class="grid2" style="margin-top:12px">
     ${canPush ? `<button class="small" data-act="push">${st.hasPush ? 'Notificaciones ✓' : 'Activar notificaciones'}</button>` : ''}
+    <button class="small" data-act="testSound">Probar sonido</button>
     <button class="small" data-act="fs">Pantalla completa</button>
     <button class="small ghost" data-act="leave">Salir del juego</button></div>
     ${!window.isSecureContext ? '<p class="muted" style="font-size:13px">Sin HTTPS no hay notificaciones en segundo plano: dejá la app abierta en pantalla.</p>' : ''}`;
@@ -579,6 +616,7 @@ document.addEventListener('click', async (e) => {
       else if (!isImp) h += '<p class="muted center">Hacé tus tareas y descubrí a los impostores.</p>';
       modal(h + '<button class="ghost" data-act="x" style="margin-top:10px">Cerrar</button>'); timers(); break;
     }
+    case 'testSound': { const s = siren(2, 'meet'); vibrate(300); setTimeout(s, 2000); break; }
     case 'push': enablePush(); break;
     case 'fs': try { await document.documentElement.requestFullscreen(); } catch (err) { toast('Tu navegador no deja pantalla completa'); } break;
     case 'leave': modal(`<h3>¿Salir del juego?</h3><p class="muted">Vas a desaparecer de la lista.</p><div class="grid2"><button data-act="x">Cancelar</button><button class="danger" data-act="leaveOk">Salir</button></div>`); break;
