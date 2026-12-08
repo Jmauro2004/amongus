@@ -204,7 +204,9 @@ function startRound() {
   const ids = S.players.map((p) => p.id);
   const nImp = Math.min(S.config.impostors, Math.max(1, ids.length - 1));
   if (ids.length < 2) throw new Error('Hacen falta al menos 2 jugadores');
-  const order = shuffle(ids);
+  const prev = S.round ? S.round.ids.filter((id) => S.round.roles[id] === 'impostor').sort().join() : '';
+  let order = shuffle(ids);
+  for (let k = 0; k < 30 && ids.length > nImp + 1 && order.slice(0, nImp).sort().join() === prev; k++) order = shuffle(ids);
   const impIds = order.slice(0, nImp);
   const crewIds = order.slice(nImp);
   const roles = {}; const alive = {};
