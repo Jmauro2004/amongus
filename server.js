@@ -25,7 +25,6 @@ const DEFAULT_PLACES = [
 
 const DEFAULT_BANK = {
   common: [
-    { text: 'Ordená el {lugar}', place: ANY_ROOM },
     { text: 'Llevá un vaso a la cocina', place: 'Cocina' },
     { text: 'Doblá una prenda tuya', place: 'Tu cuarto' },
     { text: 'Ordená los juegos de mesa', place: 'Altillo' },
@@ -35,6 +34,10 @@ const DEFAULT_BANK = {
     { text: 'Lavá 5 platos', place: 'Cocina' },
     { text: 'Lavá los vasos', place: 'Cocina' },
     { text: 'Lavá las ollas y sartenes', place: 'Cocina' },
+    { text: 'Lavá los cubiertos', place: 'Cocina' },
+    { text: 'Lavá las tazas', place: 'Cocina' },
+    { text: 'Lavá las tablas y los cuchillos', place: 'Cocina' },
+    { text: 'Lavá los tápers y recipientes', place: 'Cocina' },
     { text: 'Pasá un trapo a la mesada', place: 'Cocina' },
     { text: 'Barré la cocina', place: 'Cocina' },
     { text: 'Sacá la basura (una sola vez)', place: 'Cocina' },
@@ -47,7 +50,7 @@ const DEFAULT_BANK = {
     { text: 'Regá las plantas', place: 'Jardín' },
     { text: 'Meté tres bochas de pool', place: 'Altillo' },
     { text: 'Hacé la cama de un cuarto vacío', place: ANY_ROOM },
-    { text: 'Embocá 3 en el beer pong', place: 'Ping Pong' },
+    { text: 'Embocá 1 vaso en el beer pong', place: 'Ping Pong' },
     { text: 'Ordená 7 cartas de un mismo palo y dejalas arriba de la mesa de truco', place: 'Altillo' },
     { text: 'Tirá un dardo', place: 'Altillo' },
     { text: 'Tocá el cartel de Costita', place: 'Entrada' },
