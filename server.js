@@ -216,14 +216,14 @@ function startRound() {
   for (const id of ids) alive[id] = true;
   const t = now();
   const killReadyAt = {};
-  for (const id of impIds) killReadyAt[id] = t + S.config.killCooldown * 1000;
+  for (const id of impIds) killReadyAt[id] = t; // al arrancar se puede matar enseguida
   S.roundNo += 1;
   S.round = {
     id: uid(6), n: S.roundNo, startedAt: t, phase: 'playing',
     ids, roles, alive, revealed: {}, ejected: {},
     tasks: dealTasks(crewIds, impIds),
     killReadyAt, emergencyUsed: {},
-    sabotage: null, sabotageReadyAt: t + S.config.sabotageCooldown * 1000,
+    sabotage: null, sabotageReadyAt: t, // y sabotear enseguida
     meeting: null, meetings: 0, winner: null,
   };
   S.lastEvent = null;
