@@ -47,6 +47,7 @@ const DEFAULT_BANK = {
     { text: 'Hacé la cama de un cuarto vacío', place: ANY_ROOM },
     { text: 'Embocá 3 en el beer pong', place: 'Ping Pong' },
     { text: 'Ordená 7 cartas de un mismo palo y dejalas arriba de la mesa de truco', place: 'Altillo' },
+    { text: 'Tirá un dardo', place: 'Altillo' },
   ],
 };
 
